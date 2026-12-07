@@ -14,7 +14,7 @@
                HorizontalOptions="Center"
                Aspect="AspectFit" />
 
-        <Label Text="Peruzal"
+        <Label Text="Peruzal Book Store"
                HorizontalOptions="Center"
                TextColor="Gray"
                FontSize="16" />
