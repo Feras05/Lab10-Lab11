@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab_10.Page1"
+             Title="Home"
+             BackgroundColor="White">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="tbCart" Text="Cart (0)" Clicked="OnViewCartClicked" />
+        <ToolbarItem Text="Logout" Clicked="OnLogoutClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Horizontal Category Selector -->
+        <CollectionView x:Name="collView"
+                        Grid.Row="0"
+                        HeightRequest="125"
+                        SelectionMode="Single"
+                        SelectionChanged="OnCollectionViewSelectionChanged">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="8,8"
+                          RowDefinitions="68,Auto"
+                          ColumnDefinitions="95">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="Transparent" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="DarkOrange" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Border Grid.Row="0"
+                                HeightRequest="60"
+                                WidthRequest="60"
+                                HorizontalOptions="Center"
+                                StrokeShape="RoundRectangle 30"
+                                StrokeThickness="1"
+                                Stroke="LightGray">
+                            <Image Source="{Binding ImageUrl}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="60"
+                                   WidthRequest="60" />
+                        </Border>
+
+                        <Label Grid.Row="1"
+                               Text="{Binding cataTitle}"
+                               FontAttributes="Italic"
+                               FontSize="13"
+                               TextColor="Black"
+                               HorizontalTextAlignment="Center"
+                               VerticalOptions="Center"
+                               LineBreakMode="WordWrap" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Vertical Books List -->
+        <CollectionView x:Name="myListView"
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="10,8"
+                                         Spacing="5"
+                                         HorizontalOptions="Fill">
+                        <Image Source="{Binding ImageUrl}"
+                               HeightRequest="75"
+                               WidthRequest="60"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center" />
+
+                        <Label Text="{Binding Price, StringFormat='{0} SR'}"
+                               TextColor="#E61C1C"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+
+                        <Label Text="{Binding Title}"
+                               TextColor="Black"
+                               FontSize="15"
+                               HorizontalTextAlignment="Center"
+                               HorizontalOptions="Center" />
+
+                        <!-- Action Buttons: Add to Cart & Go to Cart -->
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="8" Margin="0,4,0,0">
+                            <Button Text="+ Add to Cart"
+                                    BackgroundColor="#FF8C00"
+                                    TextColor="White"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    CornerRadius="6"
+                                    HeightRequest="38"
+                                    Padding="14,0"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnAddToCartClicked" />
+
+                            <ImageButton Source="cart.png"
+                                         HeightRequest="38"
+                                         WidthRequest="70"
+                                         Aspect="AspectFit"
+                                         BackgroundColor="Transparent"
+                                         CommandParameter="{Binding .}"
+                                         Clicked="OnAddToCartClicked" />
+                        </HorizontalStackLayout>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#E0E0E0"
+                                 Margin="0,6,0,0" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Bottom Cart Bar -->
+        <Border Grid.Row="2"
+                BackgroundColor="#F4F4F8"
+                Stroke="LightGray"
+                StrokeThickness="1"
+                Padding="12,8">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                    <Label x:Name="lblCartStatus"
+                           Text="Cart: 0 items"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#333333" />
+                    <Label Text="Select books and click View Cart to checkout"
+                           FontSize="11"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+
+                <Button Grid.Column="1"
+                        Text="🛒 View Cart &amp; Buy"
+                        BackgroundColor="#512BD4"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        CornerRadius="8"
+                        HeightRequest="42"
+                        Padding="14,0"
+                        Clicked="OnViewCartClicked" />
+            </Grid>
+        </Border>
+    </Grid>
+
+</ContentPage>
